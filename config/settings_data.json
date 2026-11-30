@@ -66,6 +66,11 @@
         "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
         "settings": {}
+      },
+      "16231524132568463902": {
+        "type": "shopify://apps/plerdy/blocks/plerdy-embed/019dfc23-eb23-7b08-97f5-bb65e96b45e6",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
