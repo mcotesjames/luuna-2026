@@ -1,0 +1,100 @@
+{%- doc -%}
+  Estimated delivery date, used on the PDP and in the cart drawer: "Order within 3h 12m for delivery by Thursday 10 Dec".
+
+  The date is worked out in the browser (assets/delivery-estimate.js) from the rules in Theme settings > Delivery
+  estimate: dispatch cut-off time, dispatch days, working days to deliver, courier weekend delivery and holidays.
+  The cut-off runs on the store's own timezone (Settings > Store details), passed as the UTC offset below.
+  Nothing renders for visitors outside the countries listed in the theme settings, when any are.
+
+  On the PDP it hides while the selected variant is sold out or doesn't need shipping.
+
+  @param {object} [product] - the product (PDP only)
+  @param {object} [block] - the delivery_estimate block (PDP); without it the minimal style and box icon are used
+  @param {string} [product_form_id] - the ID of the product form (PDP only)
+  @param {string} [class] - extra classes
+{%- enddoc -%}
+
+{%- liquid
+  assign de_show = true
+  assign de_countries = settings.delivery_estimate_countries | upcase | split: ','
+  if de_countries.size > 0
+    assign de_show = false
+    for de_country in de_countries
+      assign de_code = de_country | strip
+      if de_code == localization.country.iso_code
+        assign de_show = true
+        break
+      endif
+    endfor
+  endif
+
+  assign de_available = true
+  if product != blank
+    assign de_variant = product.selected_or_first_available_variant
+    if de_variant.available == false or de_variant.requires_shipping == false
+      assign de_available = false
+    endif
+  endif
+
+  # Days of the week as JS numbers them (0 = Sunday)
+  assign de_dispatch_days = ''
+  if settings.delivery_estimate_dispatch_sun
+    assign de_dispatch_days = de_dispatch_days | append: '0,'
+  endif
+  if settings.delivery_estimate_dispatch_mon
+    assign de_dispatch_days = de_dispatch_days | append: '1,'
+  endif
+  if settings.delivery_estimate_dispatch_tue
+    assign de_dispatch_days = de_dispatch_days | append: '2,'
+  endif
+  if settings.delivery_estimate_dispatch_wed
+    assign de_dispatch_days = de_dispatch_days | append: '3,'
+  endif
+  if settings.delivery_estimate_dispatch_thu
+    assign de_dispatch_days = de_dispatch_days | append: '4,'
+  endif
+  if settings.delivery_estimate_dispatch_fri
+    assign de_dispatch_days = de_dispatch_days | append: '5,'
+  endif
+  if settings.delivery_estimate_dispatch_sat
+    assign de_dispatch_days = de_dispatch_days | append: '6,'
+  endif
+
+  assign de_delivery_days = '1,2,3,4,5,'
+  if settings.delivery_estimate_deliver_sat
+    assign de_delivery_days = de_delivery_days | append: '6,'
+  endif
+  if settings.delivery_estimate_deliver_sun
+    assign de_delivery_days = de_delivery_days | append: '0,'
+  endif
+
+  assign de_style = block.settings.style | default: 'minimal'
+  assign de_icon = block.settings.icon | default: 'picto-box'
+-%}
+
+{%- if de_show -%}
+  {{ 'delivery-estimate.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'delivery-estimate.js' | asset_url }}" type="module"></script>
+
+  <delivery-estimate
+    class="de {{ class }}"
+    hidden
+    {% if product_form_id != blank %}form="{{ product_form_id }}"{% endif %}
+    data-style="{{ de_style }}"
+    data-available="{{ de_available }}"
+    data-utc-offset="{{ 'now' | date: '%z' }}"
+    data-cutoff="{{ settings.delivery_estimate_cutoff | escape }}"
+    data-transit-days="{{ settings.delivery_estimate_days }}"
+    data-dispatch-days="{{ de_dispatch_days }}"
+    data-delivery-days="{{ de_delivery_days }}"
+    data-holidays="{{ settings.delivery_estimate_holidays | strip_newlines | escape }}"
+    data-message-countdown="{{ settings.delivery_estimate_message_countdown | escape }}"
+    data-message-default="{{ settings.delivery_estimate_message_default | escape }}"
+  >
+    {%- if de_icon != 'none' -%}
+      {%- render 'icon' with de_icon, class: 'de__icon', width: 20 -%}
+    {%- endif -%}
+
+    <p class="de__message"></p>
+  </delivery-estimate>
+{%- endif -%}

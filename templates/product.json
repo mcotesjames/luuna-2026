@@ -41,7 +41,7 @@
             "style": "minimal",
             "show_icon": true,
             "animate": true,
-            "message_away": "You're [amount] away from free shipping 📦",
+            "message_away": "You're [amount] away from free shipping",
             "message_cart_reached": "Your order qualifies for <strong>free shipping! </strong>🎉",
             "fill_color": "",
             "track_color": "",
@@ -80,6 +80,13 @@
             "quick_buy_notice_link": "View subscription options"
           }
         },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "style": "minimal",
+            "icon": "picto-box"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -94,10 +101,10 @@
         "bundle_upsell": {
           "type": "bundle_upsell",
           "settings": {
-            "style": "outline",
+            "style": "plain",
             "max_bundles": "1",
             "heading": "Bundle & save",
-            "badge_text": "Save [saving]",
+            "badge_text": "[saving]",
             "saving_format": "percentage",
             "cta_label": "View bundle"
           }
@@ -155,12 +162,13 @@
       "block_order": [
         "vendor",
         "title",
-        "price",
         "rating_a8tKD9",
-        "free_shipping_progress",
+        "price",
         "variant_picker",
         "purchase_options",
         "buy_buttons",
+        "delivery_estimate",
+        "free_shipping_progress",
         "bundle_upsell",
         "payment_terms",
         "description",
@@ -172,8 +180,8 @@
         "color_scheme": "",
         "allow_transparent_header": false,
         "transparent_header_use_primary_colors": false,
-        "container_size": "lg",
-        "product_info_size": 35,
+        "container_size": "xl",
+        "product_info_size": 42,
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
         "desktop_media_layout": "grid",

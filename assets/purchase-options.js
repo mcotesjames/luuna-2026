@@ -7,8 +7,8 @@
  * Because the sticky bar button submits the same form, it automatically sends the same values. We only keep
  * the button labels (main + sticky) in sync with a live total.
  *
- * Quantity starts at 0 (so the free shipping bar starts from the cart alone) and goes back to 0 after each add to
- * cart. At 0 the submit buttons are disabled and read the "empty" label (block setting).
+ * Quantity starts at 1, so Add to cart is live on load, and goes back to 1 after each add to cart; the stepper
+ * doesn't go below 1. The quantity 0 handling (disabled buttons reading the "empty" label) is kept as a guard only.
  */
 
 const UNIT_DAYS = { day: 1, week: 7, month: 30, year: 365 };
@@ -70,7 +70,7 @@ class PurchaseOptions extends HTMLElement {
     this.state = {
       purchaseType: this.dataset.defaultType || 'onetime',
       planId: this.chips[0]?.dataset.planId || null,
-      quantity: 0
+      quantity: 1
     };
 
     this.addEventListener('change', (event) => {
@@ -93,7 +93,7 @@ class PurchaseOptions extends HTMLElement {
         selling_plan_id: this.state.purchaseType === 'subscription' ? this.state.planId : null,
         quantity: this.state.quantity
       });
-      this.#setQuantity(0); // added: start again from nothing selected
+      this.#setQuantity(1); // added: start again from a single pack
     }, { signal });
 
     this.#render();
@@ -155,7 +155,6 @@ class PurchaseOptions extends HTMLElement {
   #setupRow() {
     const template = this.querySelector('[data-po-row-template]');
     this.row = template.content.firstElementChild.cloneNode(true);
-    this.rowPrice = this.row.querySelector('[data-po-row-price]');
     this.rowQty = this.row.querySelector('[data-po-qty]');
     this.stepButtons = Array.from(this.row.querySelectorAll('[data-po-step]'));
     this.stepButtons.forEach((button) => {
@@ -188,7 +187,7 @@ class PurchaseOptions extends HTMLElement {
 
   #setQuantity(quantity) {
     const max = this.variant?.max ?? Infinity;
-    this.state.quantity = Math.max(0, Math.min(quantity, max || 1));
+    this.state.quantity = Math.max(1, Math.min(quantity, max || 1));
     this.#render();
     this.#emit();
   }
@@ -270,11 +269,10 @@ class PurchaseOptions extends HTMLElement {
       chip.tabIndex = selected ? 0 : -1;
     });
 
-    // Row
-    this.rowPrice.textContent = formatMoney(unitPrice, moneyFormat);
+    // Stepper
     this.rowQty.textContent = this.state.quantity;
     const disabled = !variant.available;
-    this.stepButtons[0].disabled = disabled || this.state.quantity <= 0;
+    this.stepButtons[0].disabled = disabled || this.state.quantity <= 1;
     this.stepButtons[1].disabled = disabled || (max != null && this.state.quantity >= max);
 
     // Form fields

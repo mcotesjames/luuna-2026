@@ -20,13 +20,18 @@
   --bu-bg: #ffffff;
 }
 
+/* Plain: no fill, just the hairline, so it sits below the purchase option cards in the hierarchy */
+.bu[data-style="plain"] {
+  --bu-bg: transparent;
+}
+
 .bu-card {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 16px 12px 12px;
   background: var(--bu-bg);
-  border: 1px dashed var(--bu-brown);
+  border: 1px solid var(--bu-border);
   border-radius: 6px;
   color: inherit;
   text-decoration: none;
@@ -34,7 +39,7 @@
 }
 
 .bu-card:hover {
-  border-style: solid;
+  border-color: var(--bu-brown);
   box-shadow: 0 6px 16px -10px rgb(35 25 21 / 0.45);
 }
 
@@ -69,7 +74,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: 6px 0.4em;
+  font-size: 11px;
 }
 
 .bu-card__heading {
@@ -81,17 +87,15 @@
   color: var(--bu-muted);
 }
 
-/* Matches .po-badge */
+/* The saving reads on as part of the heading ("Bundle & save 10%"), rather than as a second badge competing with
+   the Subscribe & save one */
 .bu-card__badge {
-  background: var(--bu-brown);
-  color: var(--bu-cream);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 1px;
-  padding: 4px 6px;
-  border-radius: 2px;
+  color: var(--bu-muted);
 }
 
 /* Matches .po-card__title */

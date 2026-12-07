@@ -760,6 +760,124 @@
     ]
   },
   {
+    "name": "Delivery estimate",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Rules for the estimated delivery date shown by the Delivery estimate block on product pages and in the cart drawer. Times run on the store's timezone (Settings > Store details)."
+      },
+      {
+        "type": "text",
+        "id": "delivery_estimate_cutoff",
+        "label": "Dispatch cut-off time",
+        "info": "24-hour time, for example 14:00. Orders placed before it on a dispatch day ship that day.",
+        "default": "13:00"
+      },
+      {
+        "type": "range",
+        "id": "delivery_estimate_days",
+        "label": "Working days to deliver",
+        "info": "Counted from the day after dispatch.",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "header",
+        "content": "Dispatch days"
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_mon",
+        "label": "Monday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_tue",
+        "label": "Tuesday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_wed",
+        "label": "Wednesday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_thu",
+        "label": "Thursday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_fri",
+        "label": "Friday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_sat",
+        "label": "Saturday",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_dispatch_sun",
+        "label": "Sunday",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Courier delivery days",
+        "info": "Monday to Friday always count as working days."
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_deliver_sat",
+        "label": "Courier delivers on Saturday",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_estimate_deliver_sun",
+        "label": "Courier delivers on Sunday",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_estimate_holidays",
+        "label": "Holidays",
+        "info": "Days with no dispatch and no delivery. One date per line, as YYYY-MM-DD."
+      },
+      {
+        "type": "text",
+        "id": "delivery_estimate_countries",
+        "label": "Only show in these countries",
+        "info": "Country codes separated by commas, for example GB, IE. Leave blank to show to everyone."
+      },
+      {
+        "type": "header",
+        "content": "Messages",
+        "info": "[date] is replaced with the delivery date and [countdown] with the time left before the cut-off."
+      },
+      {
+        "type": "inline_richtext",
+        "id": "delivery_estimate_message_countdown",
+        "label": "Before the cut-off",
+        "default": "Order within [countdown] for delivery by [date]"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "delivery_estimate_message_default",
+        "label": "After the cut-off, or on a non-dispatch day",
+        "default": "Order now for delivery by [date]"
+      }
+    ]
+  },
+  {
     "name": "t:theme_settings.social_media.name",
     "settings": [
       {

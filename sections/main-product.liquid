@@ -1467,6 +1467,41 @@
       ]
     },
     {
+      "type": "delivery_estimate",
+      "name": "Delivery estimate",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the estimated delivery date, with a countdown to the dispatch cut-off. The cut-off, delivery time, dispatch days and wording are set in Theme settings > Delivery estimate. Hidden while the selected variant is sold out."
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "minimal", "label": "Minimal" },
+            { "value": "card", "label": "Cream card" },
+            { "value": "bold", "label": "Espresso card" }
+          ],
+          "default": "minimal"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "picto-box", "label": "Box" },
+            { "value": "picto-delivery-truck", "label": "Delivery truck" },
+            { "value": "picto-calendar", "label": "Calendar" },
+            { "value": "picto-timer", "label": "Timer" }
+          ],
+          "default": "picto-box"
+        }
+      ]
+    },
+    {
       "type": "bundle_upsell",
       "name": "Bundle upsell",
       "limit": 1,
@@ -1480,6 +1515,7 @@
           "id": "style",
           "label": "Style",
           "options": [
+            { "value": "plain", "label": "Plain (outline only)" },
             { "value": "outline", "label": "White card" },
             { "value": "cream", "label": "Cream card" }
           ],
@@ -1553,6 +1589,16 @@
           "id": "show_icon",
           "label": "Show delivery icon",
           "default": true
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon position",
+          "options": [
+            { "value": "bar", "label": "On the bar (moves with progress)" },
+            { "value": "inline", "label": "Beside the message" }
+          ],
+          "default": "bar"
         },
         {
           "type": "header",

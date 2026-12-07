@@ -98,15 +98,117 @@
         display: none;
       }
 
-      /* Add to cart right under the purchase options: use the same 12px gap as between the purchase option cards
-         (assets/purchase-options.css) instead of the theme's 2rem, so the cards and the button read as one group.
-         Both sides are set, as the theme gives each block a top and bottom margin (they collapse to the larger). */
+      /* Buy group: purchase options > add to cart > delivery estimate line > free shipping progress. The theme gives
+         each block a top and bottom margin (they collapse to the larger), so both sides of each gap are set.
+         - purchase options > button: 12px, the same gap as between the purchase option cards
+         - button > delivery estimate / free shipping lines: 16px
+         - delivery estimate > free shipping: 10px, so the two lines read as one note under the button
+         - free shipping > bundle upsell: 40px, to set the upsell apart from the buy group
+         (A delivery estimate placed above the button keeps 8px between the line and the button.) */
+      .product-info__block-item:is([data-block-type="purchase-options"], [data-block-type="delivery-estimate"]) + .product-info__block-item[data-block-type="buy-buttons"] {
+        margin-block-start: 0;
+      }
+
       .product-info__block-item[data-block-type="purchase-options"]:has(+ .product-info__block-item[data-block-type="buy-buttons"]) {
         margin-block-end: 12px;
       }
 
-      .product-info__block-item[data-block-type="purchase-options"] + .product-info__block-item[data-block-type="buy-buttons"] {
-        margin-block-start: 12px;
+      .product-info__block-item[data-block-type="delivery-estimate"]:has(+ .product-info__block-item[data-block-type="buy-buttons"]) {
+        margin-block-end: 8px;
+      }
+
+      .product-info__block-item[data-block-type="buy-buttons"]:has(+ .product-info__block-item:is([data-block-type="delivery-estimate"], [data-block-type="free-shipping-progress"])) {
+        margin-block-end: 1rem;
+      }
+
+      .product-info__block-item[data-block-type="delivery-estimate"]:has(+ .product-info__block-item[data-block-type="free-shipping-progress"]) {
+        margin-block-end: 10px;
+      }
+
+      .product-info__block-item[data-block-type="delivery-estimate"] + .product-info__block-item[data-block-type="free-shipping-progress"] {
+        margin-block-start: 10px;
+      }
+
+      .product-info__block-item[data-block-type="free-shipping-progress"]:has(+ .product-info__block-item[data-block-type="bundle-upsell"]) {
+        margin-block-end: 2.5rem;
+      }
+
+      /* More air around the buy group: before "Choose how to buy" (or the variant picker above it), and between the
+         bundle upsell and the accordions */
+      .product-info__block-item[data-block-type="price"]:has(+ .product-info__block-item:is([data-block-type="purchase-options"], [data-block-type="variant-picker"])) {
+        margin-block-end: 2rem;
+      }
+
+      .product-info__block-item[data-block-type="bundle-upsell"]:not(:empty) {
+        margin-block-end: 2.5rem;
+      }
+
+      /* Product page columns: the theme uses one gap (5rem) both between the gallery and the product info and between
+         the thumbnails and the main image. 3rem between the columns matches the page gutter; 2rem beside the
+         thumbnails gives the width back to the image. */
+      @media screen and (min-width: 1000px) {
+        .shopify-section--main-product .product {
+          --product-gap: 3rem;
+        }
+
+        .shopify-section--main-product .product-gallery {
+          column-gap: 2rem;
+        }
+      }
+
+      /* Delivery estimate hidden (sold out, or outside its countries): its wrapper leaves no gap either */
+      .product-info__block-item[data-block-type="delivery-estimate"]:has(delivery-estimate[hidden]),
+      .product-info__block-item[data-block-type="delivery-estimate"]:not(:has(delivery-estimate)) {
+        display: none;
+      }
+
+      .product-info__block-item[data-block-type="purchase-options"]:has(+ .product-info__block-item[data-block-type="delivery-estimate"]:is(:has(delivery-estimate[hidden]), :not(:has(delivery-estimate))) + .product-info__block-item[data-block-type="buy-buttons"]) {
+        margin-block-end: 12px;
+      }
+
+      /* Rating on its own line under the title (rating block placed before the price block): same tight spacing as the
+         vendor, title and price around it */
+      .product-info__block-item[data-block-type="rating"] {
+        --product-info-gap: .5rem;
+      }
+
+      /* Variant picker (block style, e.g. Absorbency: Standard / Super absorbent) above the purchase options: same
+         heading as "Choose how to buy" and the same pills as the delivery frequency chips (assets/purchase-options.css),
+         so picking the type and picking how to buy read as one flow. Pills share the row equally and wrap when the
+         labels don't fit. */
+      .product-info .variant-picker__option-info legend {
+        font-family: 'Adelia', serif;
+        font-size: 13px;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 2.3px;
+        color: #1c1c1c;
+      }
+
+      .product-info .variant-picker__option-values .block-swatch {
+        flex: 1 1 0;
+        min-width: max-content;
+        padding: 12px 10px;
+        background: #ffffff;
+        border-color: #d9d4c3;
+        border-radius: 4px;
+        color: #1c1c1c;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      /* Selected: 1.5px ink outline like the selected chip, drawn inside so the pill doesn't change size */
+      .product-info .variant-picker__option-values :checked + .block-swatch,
+      .product-info .variant-picker__option-values .block-swatch.is-selected {
+        border-color: #1c1c1c;
+        box-shadow: inset 0 0 0 0.5px #1c1c1c;
+      }
+
+      .product-info .variant-picker__option-values .block-swatch.is-disabled {
+        color: rgb(28 28 28 / 0.5);
       }
 
       /* PDP add to cart (main and sticky bar): brand display font and a larger button, matching the cart drawer's
