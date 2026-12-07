@@ -66,8 +66,10 @@
           assign block_group_class = 'text-with-rating'
           assign block_group_name = 'text-with-rating'
         elsif block.type == 'rating' and next_block.type == 'price' and next_block.settings.show_taxes_notice == false
-          assign block_group_class = 'text-with-rating'
-          assign block_group_name = 'text-with-rating'
+          # LUUNA: a rating placed before the price sits on its own line under the title (price then rating still share a row)
+          assign allow_block_group = false
+          assign block_group_class = ''
+          assign current_block_group_name = ''
         elsif block.type == 'sku' and next_block.type == 'rating'
           assign block_group_class = 'text-with-rating'
           assign block_group_name = 'text-with-rating'
@@ -415,6 +417,11 @@
           {%- when 'free_shipping_progress' -%}
             {%- unless product == blank or product.gift_card? -%}
               {%- render 'free-shipping-progress', product: product, block: block, product_form_id: product_form_id -%}
+            {%- endunless -%}
+
+          {%- when 'delivery_estimate' -%}
+            {%- unless product == blank or product.gift_card? -%}
+              {%- render 'delivery-estimate', product: product, block: block, product_form_id: product_form_id -%}
             {%- endunless -%}
 
           {%- when 'buy_buttons' -%}

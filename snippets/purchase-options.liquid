@@ -76,7 +76,9 @@
 
     {%- if has_subscription -%}
       <div class="po-card{% if default_type == 'subscription' %} is-open{% endif %}" data-po-card="subscription" {% if variant.selling_plan_allocations.size == 0 %}hidden{% endif %}>
+        {%- comment -%}Header row: radio, title (+ badge and reassurance note), price on the right{%- endcomment -%}
         <label class="po-card__header">
+          <input class="po-radio" type="radio" name="po-type-{{ uid }}" value="subscription" {% if default_type == 'subscription' %}checked{% endif %}>
           <span class="po-card__main">
             <span class="po-card__heading">
               <span class="po-card__title">{{ bs.subscribe_title }}</span>
@@ -84,16 +86,18 @@
                 {{- bs.badge_text | replace: '[percent]', save_pct -}}
               </span>
             </span>
-            <span class="po-price">
-              <strong class="po-price__current" data-po-sub-price>{{ first_alloc.price | money }}</strong>
-              <s class="po-price__compare" data-po-sub-compare {% if save_pct == 0 %}hidden{% endif %}>
-                <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
-                <span data-po-compare-value>{{ variant.price | money }}</span>
-              </s>
-              <span class="po-price__unit">{{ bs.unit_label }}</span>
-            </span>
+            {%- if bs.note != blank -%}
+              <span class="po-card__note">{{ bs.note }}</span>
+            {%- endif -%}
           </span>
-          <input class="po-radio" type="radio" name="po-type-{{ uid }}" value="subscription" {% if default_type == 'subscription' %}checked{% endif %}>
+          <span class="po-price">
+            <s class="po-price__compare" data-po-sub-compare {% if save_pct == 0 %}hidden{% endif %}>
+              <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+              <span data-po-compare-value>{{ variant.price | money }}</span>
+            </s>
+            <strong class="po-price__current" data-po-sub-price>{{ first_alloc.price | money }}</strong>
+            <span class="po-price__unit">{{ bs.unit_label }}</span>
+          </span>
         </label>
 
         <div class="po-card__body" data-po-body>
@@ -119,12 +123,10 @@
               {%- endfor -%}
             </div>
 
-            <p class="po-label">{{ bs.subscribe_quantity_label }}</p>
-            <div data-po-row-slot="subscription"></div>
-
-            {%- if bs.note != blank -%}
-              <p class="po-note">{{ bs.note }}</p>
-            {%- endif -%}
+            <div class="po-qty">
+              <p class="po-label">{{ bs.subscribe_quantity_label }}</p>
+              <div data-po-row-slot="subscription"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -133,47 +135,43 @@
     {%- if show_onetime -%}
       <div class="po-card{% if default_type == 'onetime' %} is-open{% endif %}" data-po-card="onetime" {% unless has_subscription %}data-po-solo{% endunless %}>
         <label class="po-card__header">
+          <input class="po-radio" type="radio" name="po-type-{{ uid }}" value="onetime" {% if default_type == 'onetime' %}checked{% endif %}>
           <span class="po-card__main">
             <span class="po-card__heading">
               <span class="po-card__title">{{ bs.onetime_title }}</span>
             </span>
-            <span class="po-price">
-              <strong class="po-price__current" data-po-onetime-price>{{ variant.price | money }}</strong>
-              <span class="po-price__unit">{{ bs.unit_label }}</span>
-            </span>
           </span>
-          <input class="po-radio" type="radio" name="po-type-{{ uid }}" value="onetime" {% if default_type == 'onetime' %}checked{% endif %}>
+          <span class="po-price">
+            <strong class="po-price__current" data-po-onetime-price>{{ variant.price | money }}</strong>
+            <span class="po-price__unit">{{ bs.unit_label }}</span>
+          </span>
         </label>
 
         <div class="po-card__body" data-po-body>
           <div class="po-card__inner">
-            <p class="po-label">{{ bs.onetime_quantity_label }}</p>
-            <div data-po-row-slot="onetime"></div>
+            <div class="po-qty">
+              <p class="po-label">{{ bs.onetime_quantity_label }}</p>
+              <div data-po-row-slot="onetime"></div>
+            </div>
           </div>
         </div>
       </div>
     {%- endif -%}
   </fieldset>
 
-  {%- comment -%}Single product row, moved by JS into whichever card is open{%- endcomment -%}
+  {%- comment -%}Single quantity stepper, moved by JS into whichever card is open (beside that card's quantity label){%- endcomment -%}
   <template data-po-row-template>
-    <div class="po-row">
-      <span class="po-row__info">
-        <span class="po-row__name">{{ product.title }}</span>
-        <span class="po-row__price" data-po-row-price></span>
-      </span>
-      <div class="po-stepper">
-        <button type="button" class="po-stepper__btn" data-po-step="-1" aria-label="{{ 'product.quantity.decrease_quantity' | t | escape }}">
-          {%- render 'icon' with 'minus', width: 14 -%}
-        </button>
-        <span class="po-stepper__value" data-po-qty aria-live="polite">0</span>
-        <button type="button" class="po-stepper__btn" data-po-step="1" aria-label="{{ 'product.quantity.increase_quantity' | t | escape }}">
-          {%- render 'icon' with 'plus', width: 14 -%}
-        </button>
-      </div>
+    <div class="po-stepper">
+      <button type="button" class="po-stepper__btn" data-po-step="-1" aria-label="{{ 'product.quantity.decrease_quantity' | t | escape }}">
+        {%- render 'icon' with 'minus', width: 14 -%}
+      </button>
+      <span class="po-stepper__value" data-po-qty aria-live="polite">1</span>
+      <button type="button" class="po-stepper__btn" data-po-step="1" aria-label="{{ 'product.quantity.increase_quantity' | t | escape }}">
+        {%- render 'icon' with 'plus', width: 14 -%}
+      </button>
     </div>
   </template>
 
-  <input type="hidden" name="quantity" value="0" form="{{ product_form_id }}" data-po-quantity-input>
+  <input type="hidden" name="quantity" value="1" form="{{ product_form_id }}" data-po-quantity-input>
   <input type="hidden" name="selling_plan" value="" form="{{ product_form_id }}" data-po-plan-input disabled>
 </purchase-options>

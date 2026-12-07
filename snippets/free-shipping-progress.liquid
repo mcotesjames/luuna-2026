@@ -32,9 +32,8 @@
   if product != blank
     assign fsp_variant = product.selected_or_first_available_variant
     assign fsp_requires_shipping = fsp_variant.requires_shipping
-    assign fsp_has_purchase_options = section.blocks | where: 'type', 'purchase_options' | size
-    if fsp_variant.requires_shipping and fsp_has_purchase_options == 0
-      # Purchase options start at quantity 0; the theme's own quantity selector starts at 1
+    if fsp_variant.requires_shipping
+      # Both the purchase options block and the theme's own quantity selector start at quantity 1
       assign fsp_preview = fsp_variant.price
     endif
   endif
@@ -43,6 +42,12 @@
     assign bs = block.settings
   else
     assign bs = settings_source.settings
+  endif
+
+  # Icon beside the message (same lane as the delivery estimate's icon) instead of riding the bar
+  assign fsp_icon_inline = false
+  if bs.show_icon and bs.icon_position == 'inline'
+    assign fsp_icon_inline = true
   endif
 -%}
 
@@ -69,12 +74,15 @@
   "
 >
   <div class="fsp__header">
+    {%- if fsp_icon_inline -%}
+      {%- render 'icon' with 'picto-delivery-truck', class: 'fsp__icon', width: 20 -%}
+    {%- endif -%}
     <p class="fsp__message" aria-live="polite">&nbsp;</p>
   </div>
 
   {%- comment -%}The truck is parked on top of the end of the bar; on unlock it drives off and back up the bar (CSS){%- endcomment -%}
-  <div class="fsp__road{% if bs.show_icon %} fsp__road--truck{% endif %}">
-    {%- if bs.show_icon -%}
+  <div class="fsp__road{% if bs.show_icon and fsp_icon_inline == false %} fsp__road--truck{% endif %}">
+    {%- if bs.show_icon and fsp_icon_inline == false -%}
       <span class="fsp__truck">
         {%- render 'icon' with 'picto-delivery-truck', class: 'fsp__icon', width: 22 -%}
       </span>

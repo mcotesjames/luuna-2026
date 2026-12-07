@@ -166,6 +166,10 @@
           </div>
         {%- endif -%}
 
+        {%- if section.settings.show_delivery_estimate and cart.requires_shipping -%}
+          {%- render 'delivery-estimate', class: 'cart-drawer__delivery-estimate' -%}
+        {%- endif -%}
+
         <button type="submit" name="checkout" class="button w-full cart-drawer__checkout">
           {%- render 'icon' with 'cart', width: 18, class: 'cart-drawer__checkout-icon' -%}
           <span>{{ 'cart.general.checkout' | t }}</span>
@@ -279,6 +283,13 @@
       "type": "checkbox",
       "id": "show_price_in_checkout_button",
       "label": "t:sections.cart_drawer.show_price_in_checkout_button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery_estimate",
+      "label": "Show estimated delivery date",
+      "info": "A line above the checkout button. The cut-off, delivery time, dispatch days and wording are set in Theme settings > Delivery estimate.",
       "default": true
     },
     {

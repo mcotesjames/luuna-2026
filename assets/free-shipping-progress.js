@@ -5,9 +5,9 @@
  * right now (variant x plan x quantity).
  *
  * "reached" (success message, glint, truck pulse) as soon as the cart plus the selection gets to the threshold,
- * whether or not the selection is in the cart yet. One striped bar shows cart + selection, so adding to the cart
- * changes nothing visually: <purchase-options> starts at quantity 0 and resets to 0 after each add, so the
- * selection simply moves into the cart total.
+ * whether or not the selection is in the cart yet. The cart total is the baseline and the selection sits on top of
+ * it: <purchase-options> starts at quantity 1 and goes back to 1 after each add, so after adding, the bar shows the
+ * new cart plus one more.
  *
  * The preview amount comes from <purchase-options> (its lineTotal getter / purchase-options:change event) when the
  * product has that block, otherwise from the selected variant price x the form's quantity input.
@@ -73,7 +73,7 @@ class FreeShippingProgress extends HTMLElement {
       if (!this.awaitingCart) this.#render();
     }, { signal });
 
-    // Adding to the cart: <purchase-options> resets to 0 on variant:add, just before cart:change brings the new cart
+    // Adding to the cart: <purchase-options> resets to 1 on variant:add, just before cart:change brings the new cart
     // total. Hold the render until then so the bar doesn't dip and come back (capture runs before the form's own
     // listeners, so this is set before the reset).
     document.addEventListener('variant:add', (event) => {
