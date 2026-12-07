@@ -145,7 +145,7 @@
           "type": "complementary_products",
           "settings": {
             "title": "Pairs well with",
-            "products_count": 2,
+            "products_count": 3,
             "show_below_gallery": true,
             "stack_products": false,
             "show_quick_buy": true
