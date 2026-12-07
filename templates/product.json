@@ -141,15 +141,7 @@
             "page": ""
           }
         },
-        "promotion_xipXCj": {
-          "type": "promotion",
-          "settings": {
-            "discount_code": "FREESHIPPING2026",
-            "text": "Click <a href=\"https://luna-wfnd7z.myklpages.com/l/VXZruB\" target=\"_blank\" title=\"https://luna-wfnd7z.myklpages.com/l/VXZruB\">here</a> for free delivery on your next order",
-            "applied_text": "FREESHIPPING2026 applied. Free delivery will show at checkout"
-          }
-        },
-        "complementary_products": {
+        "complementary_products_fCUaKi": {
           "type": "complementary_products",
           "settings": {
             "title": "Pairs well with",
@@ -174,8 +166,7 @@
         "description",
         "accordion_details",
         "accordion_brand",
-        "promotion_xipXCj",
-        "complementary_products"
+        "complementary_products_fCUaKi"
       ],
       "settings": {
         "color_scheme": "",
